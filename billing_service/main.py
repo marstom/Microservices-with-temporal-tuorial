@@ -13,7 +13,7 @@ def callback(ch, method, properties, body):
 
 def main():
     connection = pika.BlockingConnection(
-        pika.ConnectionParameters("microservices_tutorial-rabbitmq-1")
+        pika.ConnectionParameters("ms_rabbit")
     )
     channel = connection.channel()
     channel.queue_declare(queue="order_created")
