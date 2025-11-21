@@ -25,5 +25,5 @@ def burst():
     # ic(response.status_code)
     # ic(response.json())
 
-burst()
-# normal()
+# burst()
+normal()

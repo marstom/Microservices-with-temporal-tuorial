@@ -19,7 +19,7 @@
 
 Monitoring stack:
 
-Prometheus: http://localhost:3000/
+Prometheus: http://localhost:9090/
 Jaeger: http://localhost:16686/
 Grafana: http://localhost:3000/
 

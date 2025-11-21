@@ -7,5 +7,6 @@ RUN pip install opentelemetry-sdk \
 RUN pip install pika loguru
 RUN pip install prometheus-fastapi-instrumentator
 WORKDIR /app
+COPY .env .
 COPY . .
 CMD ["python", "main.py"]
