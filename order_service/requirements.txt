@@ -1,0 +1,11 @@
+prometheus-fastapi-instrumentator
+pika
+loguru
+icecream
+uvicorn
+fastapi
+# tinydb
+pydantic
+
+psycopg2-binary
+sqlalchemy
