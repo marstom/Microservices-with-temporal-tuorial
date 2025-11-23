@@ -6,6 +6,7 @@ services:
       - "5672:5672"
       - "15672:15672"   # RabbitMQ dashboard
 
+# Orders
   order_service:
     build: ./order_service
     container_name: ms_order
@@ -30,6 +31,33 @@ services:
     ports:
       - "5432:5432"
 
+
+  # Stock
+  stock_service:
+    build: ./stock_service
+    container_name: ms_stock
+    stdin_open: true
+    tty: true
+    depends_on:
+      - rabbitmq
+    env_file:
+      - .env
+    ports:
+      - "8002:8002"
+    volumes:
+      - ./stock_service:/app        # ← live code sync
+
+  postgres_stock_service:
+    image: postgres
+    container_name: ms_postgres_stock
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+    ports:
+      - "5433:5432"
+
+# TODO ...
   # billing_service:
   #   build: ./billing_service
   #   container_name: ms_billing

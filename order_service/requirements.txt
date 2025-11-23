@@ -4,7 +4,6 @@ loguru
 icecream
 uvicorn
 fastapi
-# tinydb
 pydantic
 
 psycopg2-binary

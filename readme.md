@@ -1,4 +1,6 @@
+## Architecture
 
+```
 ┌────────────────┐          (Publish)             
 │  Order Service │ ───────────────────────────┐
 └────────────────┘                            │
@@ -11,7 +13,7 @@
          ┌─────────────────────┐               │    ┌────────────────────┐
          │  Billing Service    │ <─────────────┘    │ Notification Svc   │
          └─────────────────────┘                    └────────────────────┘
-
+```
 
 
 
@@ -19,12 +21,16 @@
 
 Monitoring stack:
 
-Prometheus: http://localhost:9090/
-Jaeger: http://localhost:16686/
-Grafana: http://localhost:3000/
+> Prometheus: http://localhost:9090/
+> Jaeger: http://localhost:16686/
+> Grafana: http://localhost:3000/
 
 
-```sh
+```bash
 docker compose up -d --build
 
 ```
+
+
+## Testing
+- e2e is for test the apis
