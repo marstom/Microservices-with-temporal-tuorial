@@ -16,6 +16,7 @@ class OrderedItems(Base):
     __tablename__ = "ordered_items"
 
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    user_id: Mapped[int]
     name: Mapped[str]
     price: Mapped[int]
     note: Mapped[str | None]
