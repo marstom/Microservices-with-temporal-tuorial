@@ -57,6 +57,8 @@ services:
     ports:
       - "5433:5432"
 
+## TODO:
+# Temporal IO for sagas
 # TODO ...
   # billing_service:
   #   build: ./billing_service

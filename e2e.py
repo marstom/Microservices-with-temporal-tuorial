@@ -11,20 +11,34 @@ import typer
 app = typer.Typer()
 
 
-
-
 @app.command()
-def add_item():
+def add_items():
     it = fake.first_name()
-    data = {
-            "name": it,
-            "price": fake.random_int(min=12, max=1000),
-            "quantity": fake.random_int(min=1, max=100)
-            }
-    response = requests.post(f"http://localhost:8002/items", json=data)
+    items = [
+        {
+            "name": "Soap",
+            "ordered_item_code": "soap",
+            "price": 8,
+            "quantity": 10
+        },
+        {
+            "name": "Pencil",
+            "ordered_item_code": "pencil",
+            "price": 12,
+            "quantity": 100
+        },
+        {
+            "name": "Notebook",
+            "ordered_item_code": "notebook",
+            "price": 20,
+            "quantity": 50
+        },
 
-    ic(response.status_code)
-    ic(response.json())
+    ]
+    for data in items:
+        response = requests.post(f"http://localhost:8002/items", json=data)
+        ic(response.status_code)
+        ic(response.json())
 
 
 @app.command()
@@ -39,6 +53,19 @@ def get_orders():
     response = requests.get(f"http://localhost:8001/orders")
     ic(response.status_code)
     ic(response.json())
+
+
+@app.command()
+def add_order(user_id: int, code: str, qty: int):
+    data = {
+        "user_id": user_id,
+        "ordered_item_code": code,
+        "quantity": qty,
+    }
+    response = requests.post(f"http://localhost:8001/orders", json=data)
+    ic(response.status_code)
+    ic(response.json())
+
 
 if __name__ == '__main__':
     app()

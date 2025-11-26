@@ -17,5 +17,6 @@ class StockItems(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
     name: Mapped[str]
+    ordered_item_code: Mapped[str] = mapped_column(unique=True)
     price: Mapped[int]
     quantity: Mapped[int]

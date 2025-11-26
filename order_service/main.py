@@ -4,6 +4,7 @@ import pika
 import json
 import os
 import loguru
+from icecream import ic
 from prometheus_fastapi_instrumentator import Instrumentator
 from sqlalchemy import select
 
@@ -29,7 +30,9 @@ app = FastAPI(lifespan=lifespan)
 
 Instrumentator().instrument(app).expose(app)
 
-def publish_order(event):
+def publish_order(event: OrderRequest):
+    payload = event.model_dump()
+    logger.debug(payload)
     connection = pika.BlockingConnection(
         pika.ConnectionParameters(RABBIT_CONTAINER_NAME)
     )
@@ -38,16 +41,26 @@ def publish_order(event):
     channel.basic_publish(
         exchange="",
         routing_key="order_created",
-        body=json.dumps(event)
+        body=json.dumps(payload)
     )
     connection.close()
 
 @app.post("/orders")
 async def create_order(order: OrderRequest):
-    order = order.model_dump()
+    """
+
+
+
+    """
+    order_dict = order.model_dump()
     with db.SessionLocal() as sess:
-        sess.add(db.OrderedItems(**order))
+        ...
+        obj  = db.OrderedItems(**order_dict)
+        sess.add(obj)
         sess.commit()
+        sess.refresh(obj)
+        print(obj)
+        event = OrderResponse.model_validate(obj)
     logger.info("DB item added")
     publish_order(order)
     return {"status": "OK"}
@@ -60,7 +73,3 @@ async def orders():
         res=sess.scalars(q).all()
         logger.info(res)
     return OrdersResponse(orders=[OrderResponse.model_validate(r) for r in res])
-
-@app.get("/hello")
-async def hello():
-    return "Hello"

@@ -20,12 +20,12 @@ def search_user():
         print(res)
 
 def update_user():
-    db.update({'age': 26}, User.name == 'Max')
+    db.update({'age': 26}, User.ordered_item_code == 'Max')
     for item in db:
         print(item)
 
     # or
-    results = db.search(User.name == 'Max')
+    results = db.search(User.ordered_item_code == 'Max')
     for res in results:
         res['age'] = 27
     db.write_back(results) # write back results we retrieved
@@ -33,7 +33,7 @@ def update_user():
     # or get and update/remove by document_id
 
 def delete_user():
-    db.remove(User.name == 'John')
+    db.remove(User.ordered_item_code == 'John')
     # db.purge() # remove all
 
 def update_by_document_id():
