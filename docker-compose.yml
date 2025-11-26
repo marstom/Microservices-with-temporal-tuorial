@@ -46,6 +46,22 @@ services:
       - "8002:8002"
     volumes:
       - ./stock_service:/app        # ← live code sync
+  # Stock
+  stock_consumer_service:
+    build: ./stock_service
+    container_name: stock_consumer_service
+    stdin_open: true
+    tty: true
+    depends_on:
+      - rabbitmq
+    env_file:
+      - .env
+#    ports:
+#      - "8002:8002"
+    volumes:
+      - ./stock_service:/app        # ← live code sync
+    command: ["python", "main_message_consumer.py"]
+
 
   postgres_stock_service:
     image: postgres
