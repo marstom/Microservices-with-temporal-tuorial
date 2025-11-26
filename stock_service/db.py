@@ -4,7 +4,10 @@ from sqlalchemy.orm import sessionmaker, Mapped
 import os
 from sqlalchemy.testing.schema import mapped_column
 
-SQLALCHEMY_DATABASE_URL = os.getenv("ORDERS_POSTGRES_CONN_STRING", "postgresql://postgres:postgres@localhost:5432/postgres")
+SQLALCHEMY_DATABASE_URL = os.getenv(
+    "ORDERS_POSTGRES_CONN_STRING",
+    "postgresql://postgres:postgres@localhost:5432/postgres",
+)
 
 engine = create_engine(SQLALCHEMY_DATABASE_URL)
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)

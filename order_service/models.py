@@ -9,9 +9,8 @@ class OrderModel(BaseModel):
     # price: int | None
     # note: str | None
 
-    model_config = {
-        "from_attributes": True
-    }
+    model_config = {"from_attributes": True}
+
 
 # Resp
 class OrderResponse(OrderModel):
@@ -21,6 +20,6 @@ class OrderResponse(OrderModel):
 class OrdersResponse(BaseModel):
     orders: list[OrderResponse] = []
 
+
 # Req
-class OrderRequest(OrderModel):
-    ...
+class OrderRequest(OrderModel): ...

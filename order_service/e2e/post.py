@@ -9,11 +9,7 @@ from icecream import ic
 def normal():
     pid = randint(1, 100)
     uid = randint(500, 1000)
-    data = {"user_id": 0,
-            "name": "string",
-            "price": 0,
-            "note": "string"
-            }
+    data = {"user_id": 0, "name": "string", "price": 0, "note": "string"}
     response = requests.post(f"http://localhost:8001/orders", json=data)
 
     ic(response.status_code)

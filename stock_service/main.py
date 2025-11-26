@@ -19,6 +19,7 @@ RABBIT_CONTAINER_NAME = os.getenv("RABBIT_CONTAINER_NAME", "localhost")
 from fastapi import FastAPI
 import pydantic
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     db.Base.metadata.create_all(bind=db.engine)
@@ -30,6 +31,7 @@ async def lifespan(app: FastAPI):
 
     yield
     logger.info("Server has been shut down.")
+
 
 app = FastAPI(lifespan=lifespan)
 
@@ -53,7 +55,6 @@ Instrumentator().instrument(app).expose(app)
 # services
 
 
-
 # def callback(ch, method, properties, body):
 #     event = json.loads(body)
 #     logger.info("Notification: sending email to user:", event["user_id"])
@@ -68,7 +69,9 @@ def callback(ch, method, properties, body):
     logger.info(f"Stock: ordering item {ordered_item_code}, decreasing stock")
 
     with db.SessionLocal() as sess:
-        q = select(db.StockItems).where(db.StockItems.ordered_item_code == ordered_item_code)
+        q = select(db.StockItems).where(
+            db.StockItems.ordered_item_code == ordered_item_code
+        )
         item = sess.scalar(q)
 
         # item = sess.get(db.StockItems, ordered_item_code)
@@ -83,22 +86,20 @@ def callback(ch, method, properties, body):
         item.quantity -= 1
         sess.commit()
 
-        logger.info(f"Stock updated. Item {ordered_item_code} now has {item.quantity} left.")
+        logger.info(
+            f"Stock updated. Item {ordered_item_code} now has {item.quantity} left."
+        )
 
 
 def take_from_stock_on_order():
     time.sleep(1)  # wait so RabbitMQ is up
     logger.info("Starting RabbitMQ consumer for stock service...")
 
-    connection = pika.BlockingConnection(
-        pika.ConnectionParameters(host="ms_rabbit")
-    )
+    connection = pika.BlockingConnection(pika.ConnectionParameters(host="ms_rabbit"))
     channel = connection.channel()
     channel.queue_declare(queue="order_created")
     channel.basic_consume(
-        queue="order_created",
-        on_message_callback=callback,
-        auto_ack=True
+        queue="order_created", on_message_callback=callback, auto_ack=True
     )
 
     logger.info("Stock consumer is now waiting for events...")
@@ -106,6 +107,7 @@ def take_from_stock_on_order():
 
 
 # endpoints
+
 
 @app.post("/items")
 async def create_item(order: ItemRequest):
@@ -120,6 +122,6 @@ async def create_item(order: ItemRequest):
 async def orders():
     with db.SessionLocal() as sess:
         q = select(db.StockItems)
-        res=sess.scalars(q).all()
+        res = sess.scalars(q).all()
         logger.info(res)
     return ItemsResponse(items=[ItemResponse.model_validate(r) for r in res])

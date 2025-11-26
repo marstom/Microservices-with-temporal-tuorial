@@ -7,10 +7,7 @@ class ItemModel(BaseModel):
     price: int
     quantity: int
 
-
-    model_config = {
-        "from_attributes": True
-    }
+    model_config = {"from_attributes": True}
 
 
 class ItemResponse(ItemModel):
@@ -21,5 +18,4 @@ class ItemsResponse(BaseModel):
     items: list[ItemResponse] = []
 
 
-class ItemRequest(ItemModel):
-    ...
+class ItemRequest(ItemModel): ...

@@ -15,25 +15,14 @@ app = typer.Typer()
 def add_items():
     it = fake.first_name()
     items = [
-        {
-            "name": "Soap",
-            "ordered_item_code": "soap",
-            "price": 8,
-            "quantity": 10
-        },
-        {
-            "name": "Pencil",
-            "ordered_item_code": "pencil",
-            "price": 12,
-            "quantity": 100
-        },
+        {"name": "Soap", "ordered_item_code": "soap", "price": 8, "quantity": 10},
+        {"name": "Pencil", "ordered_item_code": "pencil", "price": 12, "quantity": 100},
         {
             "name": "Notebook",
             "ordered_item_code": "notebook",
             "price": 20,
-            "quantity": 50
+            "quantity": 50,
         },
-
     ]
     for data in items:
         response = requests.post(f"http://localhost:8002/items", json=data)
@@ -67,5 +56,5 @@ def add_order(user_id: int, code: str, qty: int):
     ic(response.json())
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app()
