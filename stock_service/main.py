@@ -6,11 +6,12 @@ import pika
 import json
 import os
 import loguru
+from icecream import ic
 from prometheus_fastapi_instrumentator import Instrumentator
 from sqlalchemy import select
 
 import db
-from models import ItemsResponse, ItemRequest, ItemResponse
+from models import ItemsResponse, ItemRequest, ItemResponse, StockReservationRequest
 
 logger = loguru.logger
 
@@ -92,9 +93,29 @@ Instrumentator().instrument(app).expose(app)
 async def create_item(order: ItemRequest):
     order = order.model_dump()
     with db.SessionLocal() as sess:
+        ic(order)
         sess.add(db.StockItems(**order))
         sess.commit()
     return {"status": "OK"}
+
+
+@app.post("/reservations", response_model=StockReservationRequest)
+async def reserve_stock(reservation: StockReservationRequest):
+    reservation = reservation.model_dump()
+    with db.SessionLocal() as sess:
+        # sess.add(db.StockReservation())
+        sess.add(db.StockReservation(**reservation))
+        sess.commit()
+    return reservation
+
+
+@app.get("/reservations", response_model=list[StockReservationRequest])
+async def get_reservations():
+    with db.SessionLocal() as sess:
+        q = select(db.StockReservation)
+        result = sess.scalars(q).fetchall()
+        logger.info(result)
+    return result
 
 
 @app.get("/items", response_model=ItemsResponse)

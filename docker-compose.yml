@@ -18,8 +18,27 @@ services:
       - .env
     ports:
       - "8001:8001"
+    networks:
+      - temporal-network
+      - common
     volumes:
       - ./order_service:/app        # ← live code sync
+
+  order_temporal_worker_service:
+    build: ./order_service
+    container_name: ms_order_worker
+    stdin_open: true
+    tty: true
+    depends_on:
+      - rabbitmq
+    env_file:
+      - .env
+    networks:
+      - temporal-network
+      - common
+    volumes:
+      - ./order_service:/app        # ← live code sync
+    command: ["python", "worker.py"]
 
   postgres_order_service:
     image: postgres
@@ -30,6 +49,8 @@ services:
       POSTGRES_DB: postgres
     ports:
       - "5432:5432"
+    networks:
+      - common
 
 
   # Stock
@@ -46,6 +67,9 @@ services:
       - "8002:8002"
     volumes:
       - ./stock_service:/app        # ← live code sync
+    networks:
+      - common
+
   # Stock
   stock_consumer_service:
     build: ./stock_service
@@ -58,6 +82,9 @@ services:
       - .env
 #    ports:
 #      - "8002:8002"
+    networks:
+      - temporal-network
+      - common
     volumes:
       - ./stock_service:/app        # ← live code sync
     command: ["python", "main_message_consumer.py"]
@@ -72,6 +99,8 @@ services:
       POSTGRES_DB: postgres
     ports:
       - "5433:5432"
+    networks:
+      - common
 
 ## TODO:
 # Temporal IO for sagas
@@ -109,6 +138,8 @@ services:
 
     depends_on:
       - order_service
+    networks:
+      - common
 
 
   # grafana:
@@ -121,3 +152,11 @@ services:
 
 # volumes:
   # prometheus_data:
+
+networks:
+  temporal-network:
+    driver: bridge
+    name: temporal-network
+  common:
+    driver: bridge
+    name: common

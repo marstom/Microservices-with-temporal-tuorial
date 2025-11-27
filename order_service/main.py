@@ -1,4 +1,6 @@
+import uuid
 from contextlib import asynccontextmanager
+from random import randint
 
 import pika
 import json
@@ -10,6 +12,9 @@ from sqlalchemy import select
 
 import db
 from models import OrdersResponse, OrderRequest, OrderResponse
+from workflow import OrderWorkflow
+
+from temporalio.envconfig import ClientConfig
 
 logger = loguru.logger
 
@@ -17,6 +22,7 @@ RABBIT_CONTAINER_NAME = os.getenv("RABBIT_CONTAINER_NAME", "localhost")
 
 from fastapi import FastAPI
 import pydantic
+from temporalio.client import Client
 
 
 @asynccontextmanager
@@ -58,10 +64,21 @@ async def create_order(order: OrderRequest):
         sess.commit()
         sess.refresh(obj)
         print(obj)
-        event = OrderResponse.model_validate(obj)
+        # event = OrderResponse.model_validate(obj)
+        # TODO since I use event orchestration temporal, throw away rabbit! Heres new approach
+        config = ClientConfig.load_client_connect_config()
+        config.setdefault("target_host", "temporal:7233")
+        client = await Client.connect(**config)
+        order_id = randint(1, 500)
+        handle = await client.start_workflow(
+            OrderWorkflow.run,
+            args=[order_id, order.ordered_item_code, order.quantity],
+            id=f"order-{order_id}",
+            task_queue="order-queue",
+        )
     logger.info("DB item added")
-    publish_order(order)
-    return {"status": "OK"}
+    # publish_order(order)
+    return {"workflow_id": handle.id}
 
 
 @app.get("/orders", response_model=OrdersResponse)

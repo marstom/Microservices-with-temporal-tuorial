@@ -7,12 +7,11 @@ from temporalio.worker import Worker
 from temporalio import activity
 
 
-
-
 @dataclass
 class Params:
     name: str
     age: int
+
 
 # acti02.py
 @activity.defn(name="toms_activity")

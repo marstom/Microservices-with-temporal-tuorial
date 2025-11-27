@@ -19,3 +19,13 @@ class ItemsResponse(BaseModel):
 
 
 class ItemRequest(ItemModel): ...
+
+
+class StockReservationRequest(BaseModel):
+    order_id: int
+    item_code: str
+    quantity: int
+
+
+class StockReservationResponse(StockReservationRequest):
+    id: int

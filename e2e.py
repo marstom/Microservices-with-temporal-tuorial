@@ -31,10 +31,28 @@ def add_items():
 
 
 @app.command()
+def add_reservation():
+    data = {"order_id": randint(1, 1232222), "item_code": "soap", "quantity": 1}
+    response = requests.post(f"http://localhost:8002/reservations", json=data)
+    ic(response.status_code)
+    ic(response.json())
+
+
+@app.command()
+def get_reservation():
+    response = requests.get(f"http://localhost:8002/reservations")
+    ic(response.status_code)
+    ic(response.json())
+
+
+@app.command()
 def get_items():
     response = requests.get(f"http://localhost:8002/items")
     ic(response.status_code)
     ic(response.json())
+
+
+#######
 
 
 @app.command()
@@ -51,9 +69,13 @@ def add_order(user_id: int, code: str, qty: int):
         "ordered_item_code": code,
         "quantity": qty,
     }
-    response = requests.post(f"http://localhost:8001/orders", json=data)
-    ic(response.status_code)
-    ic(response.json())
+    ic(data)
+    try:
+        response = requests.post(f"http://localhost:8001/orders", json=data)
+        ic(response.status_code)
+        ic(response.json())
+    except Exception as e:
+        ic(e)
 
 
 if __name__ == "__main__":

@@ -10,3 +10,6 @@ psycopg2-binary
 sqlalchemy
 ipdb
 faker
+
+temporalio
+requests
