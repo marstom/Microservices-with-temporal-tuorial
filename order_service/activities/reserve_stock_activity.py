@@ -1,3 +1,4 @@
+
 from temporalio import activity
 import requests
 
@@ -12,8 +13,9 @@ async def reserve_stock(order_id: int, code: str, qty: int):
 
     print("*********************************")
     print(response.status_code)
-    print(response.json())
+    # print(response.json())
+    # raise Exception("!!!!")
     if response.status_code != 200:
-        raise Exception("Stock reservation failed")
+        raise RuntimeError("Stock reservation failed")
 
     return response.json()

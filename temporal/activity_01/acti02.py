@@ -34,7 +34,7 @@ class SayHelloWorkflow:
 
 async def main():
     client = await Client.connect("localhost:7233")
-    worker = Worker(
+    worker =
         client,
         task_queue="my-task-queue",
         workflows=[SayHelloWorkflow],

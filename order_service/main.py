@@ -1,5 +1,6 @@
 import uuid
 from contextlib import asynccontextmanager
+from datetime import timedelta
 from random import randint
 
 import pika
@@ -75,6 +76,7 @@ async def create_order(order: OrderRequest):
             args=[order_id, order.ordered_item_code, order.quantity],
             id=f"order-{order_id}",
             task_queue="order-queue",
+            # execution_timeout=timedelta(days=3312),
         )
     logger.info("DB item added")
     # publish_order(order)

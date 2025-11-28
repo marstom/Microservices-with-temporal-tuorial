@@ -11,7 +11,17 @@ import typer
 app = typer.Typer()
 
 
-@app.command()
+# app.add_typer()
+
+
+orders = typer.Typer()
+stock = typer.Typer()
+
+app.add_typer(orders, name="orders")
+app.add_typer(stock, name="stock")
+
+
+@stock.command()
 def add_items():
     it = fake.first_name()
     items = [
@@ -30,22 +40,22 @@ def add_items():
         ic(response.json())
 
 
-@app.command()
-def add_reservation():
+@stock.command()
+def add_reservations():
     data = {"order_id": randint(1, 1232222), "item_code": "soap", "quantity": 1}
     response = requests.post(f"http://localhost:8002/reservations", json=data)
     ic(response.status_code)
     ic(response.json())
 
 
-@app.command()
-def get_reservation():
+@stock.command()
+def get_reservations():
     response = requests.get(f"http://localhost:8002/reservations")
     ic(response.status_code)
     ic(response.json())
 
 
-@app.command()
+@stock.command()
 def get_items():
     response = requests.get(f"http://localhost:8002/items")
     ic(response.status_code)
@@ -55,15 +65,15 @@ def get_items():
 #######
 
 
-@app.command()
-def get_orders():
+@orders.command()
+def get():
     response = requests.get(f"http://localhost:8001/orders")
     ic(response.status_code)
     ic(response.json())
 
 
-@app.command()
-def add_order(user_id: int, code: str, qty: int):
+@orders.command()
+def add(user_id: int, code: str, qty: int):
     data = {
         "user_id": user_id,
         "ordered_item_code": code,

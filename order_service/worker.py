@@ -1,4 +1,6 @@
 # worker.py
+from datetime import timedelta
+
 from temporalio.worker import Worker
 from temporalio.client import Client
 from workflow import OrderWorkflow, workflow
@@ -10,7 +12,6 @@ with workflow.unsafe.imports_passed_through():
 
 async def main():
     client = await Client.connect("temporal:7233")
-    # client = await Client.connect("0.0.0.0:7233")
 
     worker = Worker(
         client,
